@@ -1,0 +1,10 @@
+build/
+public/
+node_modules/
+
+# Course provenance logs: kept in the submission zip, not published.
+.server_logs/
+session-*.slog
+session-*.slog.meta
+manifest.json
+manifest.sig

@@ -1,0 +1,23 @@
+Extension: curves and color.
+
+Draw functions can only make straight, single-colored lines, so I am adding new
+shapes and colors to the draw language without changing Point, Line, or Path.
+
+1. Circle(center: Point, radius: Int) draws a full circle. It is rendered as a
+   many-sided polygon, so it animates like a pen tracing the circle clockwise,
+   starting from the right-hand side.
+2. Arc(center: Point, radius: Int, from: Int, to: Int) draws part of a circle,
+   from angle `from` to angle `to` in degrees (0 is to the right, 90 is down,
+   because y grows downward). If `to` is less than `from`, the pen moves
+   counterclockwise, so arcs can be used for spirals and petals.
+3. Colored(shape, color) wraps any shape (including another Colored shape) so it
+   is drawn in a color instead of the default. Two color constructors are
+   available: Rgb(r, g, b) with channels from 0 to 255, and Hsl(hue, saturation,
+   lightness) with hue in degrees and the other two as percentages. Hsl makes
+   rainbows easy: a recursive function can pass its counter as the hue.
+
+Out-of-range numbers are clamped (colors) or rejected with a clear error message
+(a negative radius), so broken drawings report an error instead of crashing.
+The built-ins reference in the code panel documents the new constructors, and a
+new "rainbow_spiral" example drawing shows them off together: a colored circle
+surrounded by rainbow arcs, with the shape slider controlling how many arcs.
